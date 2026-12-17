@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { LogoutButton } from "@/components/internet/logout-button";
 import { PortalFrame } from "@/components/internet/portal-frame";
 import { MainContainer } from "@/components/layout/main-container";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -71,6 +73,20 @@ export default async function CustomerDashboardPage() {
               <span className="text-muted-foreground">Service address: </span>
               {profile?.serviceAddress ?? "Not recorded yet"}
             </p>
+          </CardContent>
+        </Card>
+
+        <Card variant="elevated">
+          <CardHeader>
+            <CardTitle>Invoices</CardTitle>
+            <CardDescription>
+              Service fees and Starlink renewal collections issued by Primordial.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button asChild variant="outline">
+              <Link href="/internet/dashboard/invoices">View invoices</Link>
+            </Button>
           </CardContent>
         </Card>
 

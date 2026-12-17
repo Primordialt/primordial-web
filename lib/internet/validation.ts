@@ -75,3 +75,63 @@ export const recordIdInputSchema = z.object({
   customerUserId: z.string().trim().min(1).max(128),
   recordId: z.string().trim().min(1).max(128),
 });
+
+const invoiceLineFieldSchema = z.object({
+  description: z.string().trim().min(2).max(200),
+  quantity: z.coerce.number().int().min(1).max(10000),
+  unitAmount: z.string().trim().min(1).max(20),
+});
+
+export const invoiceDraftSchema = z
+  .object({
+    customerUserId: z.string().trim().min(1).max(128),
+    category: z.enum(["service_fee", "starlink_renewal"]),
+    description: z.string().trim().min(2).max(500),
+    issueDate: calendarDate,
+    dueDate: calendarDate,
+    staffNotes: optionalText(2000),
+    lines: z.array(invoiceLineFieldSchema).min(1).max(8),
+  })
+  .refine((value) => value.dueDate >= value.issueDate, {
+    message: "The due date must be on or after the issue date.",
+  });
+
+export const invoiceEditSchema = z
+  .object({
+    invoiceId: z.string().trim().min(1).max(128),
+    category: z.enum(["service_fee", "starlink_renewal"]),
+    description: z.string().trim().min(2).max(500),
+    issueDate: calendarDate,
+    dueDate: calendarDate,
+    staffNotes: optionalText(2000),
+    lines: z.array(invoiceLineFieldSchema).min(1).max(8),
+  })
+  .refine((value) => value.dueDate >= value.issueDate, {
+    message: "The due date must be on or after the issue date.",
+  });
+
+export const invoiceIdSchema = z.object({
+  invoiceId: z.string().trim().min(1).max(128),
+});
+
+export const cancelInvoiceSchema = z.object({
+  invoiceId: z.string().trim().min(1).max(128),
+  reason: z.string().trim().min(2).max(500),
+});
+
+export const paymentInputSchema = z.object({
+  invoiceId: z.string().trim().min(1).max(128),
+  amount: z.string().trim().min(1).max(20),
+  paidOn: calendarDate,
+  method: z.enum(["bank_transfer", "cash", "pos", "other"]),
+  externalReference: optionalText(120),
+  notes: optionalText(2000),
+  idempotencyKey: z.string().trim().min(8).max(80),
+});
+
+export const reversalInputSchema = z.object({
+  invoiceId: z.string().trim().min(1).max(128),
+  paymentId: z.string().trim().min(1).max(128),
+  reason: z.string().trim().min(2).max(500),
+  idempotencyKey: z.string().trim().min(8).max(80),
+});

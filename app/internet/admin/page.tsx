@@ -7,6 +7,7 @@ import { PortalFrame } from "@/components/internet/portal-frame";
 import { ProvisionForm } from "@/components/internet/provision-form";
 import { MainContainer } from "@/components/layout/main-container";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -42,11 +43,16 @@ export default async function AdminDashboardPage() {
   return (
     <PortalFrame actions={<LogoutButton />}>
       <MainContainer className="space-y-8 py-12">
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="font-display text-3xl font-semibold tracking-tight">
-            Internet administration
-          </h1>
-          <Badge variant="brand">{principal.role === "admin" ? "Admin" : "Staff"}</Badge>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="font-display text-3xl font-semibold tracking-tight">
+              Internet administration
+            </h1>
+            <Badge variant="brand">{principal.role === "admin" ? "Admin" : "Staff"}</Badge>
+          </div>
+          <Button asChild variant="outline">
+            <Link href="/internet/admin/invoices">Invoices</Link>
+          </Button>
         </div>
         <p className="max-w-2xl text-muted-foreground">
           Signed in as {principal.name}. Create accounts, then open a customer

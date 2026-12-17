@@ -15,7 +15,7 @@ export default function ShopHero() {
       </div>
 
       <div className="relative max-w-6xl mx-auto px-6 text-center">
-        <motion.h1 initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-extrabold">
+        <motion.h1 initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="text-4xl font-extrabold text-white sm:text-5xl">
           Technology Store
         </motion.h1>
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="mt-4 text-lg text-white/80 max-w-2xl mx-auto">

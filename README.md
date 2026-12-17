@@ -37,7 +37,7 @@ DATABASE_URL=postgresql://...
 
 Generate `MI_AUTH_SECRET` with `openssl rand -base64 32`. Better Auth uses it to sign session cookies. Do not reuse a password or commit the value. Locally, `AUTH_SECRET` is accepted.
 
-For `MI_DATABASE_URL`, open the Neon project, choose Connect, and copy the pooled connection string. Locally, `DATABASE_URL` is accepted. Generate SQL with `npm run db:generate` when the Drizzle schema changes, review the files in `drizzle/`, then apply them with `npm run db:migrate`. That applies every pending migration, including the Internet service-file tables. Do not point the database URL at production unless you mean to migrate production.
+For `MI_DATABASE_URL`, open the Neon project, choose Connect, and copy the pooled connection string. Locally, `DATABASE_URL` is accepted. Generate SQL with `npm run db:generate` when the Drizzle schema changes, review the files in `drizzle/`, then apply them with `npm run db:migrate`. That applies every pending migration, including `drizzle/0002_invoices.sql`. Apply it before using invoices. The command changes whichever database `MI_DATABASE_URL` or `DATABASE_URL` points at. Do not point the database URL at production unless you mean to migrate production.
 
 The first administrator is not seeded. After the migration:
 

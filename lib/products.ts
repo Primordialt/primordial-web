@@ -6,7 +6,8 @@ export type Product = {
   image?: string;
   currency: string;
   price: string;
-  paymentUrl: string;
+  /** Real checkout URL. Omitted products stay on this site and use the contact page. */
+  paymentUrl?: string;
 };
 
 export const products: Product[] = [
@@ -19,7 +20,6 @@ export const products: Product[] = [
     image: '/lobatan/logo-light.svg',
     currency: 'NGN',
     price: '226,000',
-    paymentUrl: 'https://example.com/pay/satellite',
   },
   {
     id: 'fibre-network',
@@ -41,7 +41,6 @@ export const products: Product[] = [
     image: '/lobatan/logo-light.svg',
     currency: 'USD',
     price: '399',
-    paymentUrl: 'https://example.com/pay/ssl',
   },
 ];
 

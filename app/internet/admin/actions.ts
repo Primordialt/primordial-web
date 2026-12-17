@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { eq } from "drizzle-orm";
 
 import {
@@ -58,6 +59,8 @@ export async function provisionAccount(
     return { error: "The account could not be created." };
   }
 
+  revalidatePath("/internet/admin");
+
   return {
     success: "Account created. Share the password with the account holder through a trusted channel.",
   };
@@ -106,6 +109,7 @@ export async function updateAccountStatus(
   }
 
   await setAccountStatus(target.id, decision.status);
+  revalidatePath("/internet/admin");
 
   return {
     success:

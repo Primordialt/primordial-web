@@ -100,6 +100,10 @@ export function canManageServiceFile(actorRole: PortalRole): boolean {
   return actorRole === "admin" || actorRole === "staff";
 }
 
+export function canManageInvoices(actorRole: PortalRole): boolean {
+  return actorRole === "admin" || actorRole === "staff";
+}
+
 /** Rewrite public sign-in failures so they do not reveal which check failed. */
 export function signInFailureMessage(
   status: number,

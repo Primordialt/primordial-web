@@ -4,6 +4,7 @@ import {
   authorizeProvision,
   authorizeStatusChange,
   canManageServiceFile,
+  canManageInvoices,
   normalizeEmail,
   portalHomeForRole,
   signInFailureMessage,
@@ -74,5 +75,9 @@ assert.equal(signInFailureMessage(403)?.status, 401);
 assert.equal(canManageServiceFile("customer"), false);
 assert.equal(canManageServiceFile("staff"), true);
 assert.equal(canManageServiceFile("admin"), true);
+
+assert.equal(canManageInvoices("customer"), false);
+assert.equal(canManageInvoices("staff"), true);
+assert.equal(canManageInvoices("admin"), true);
 
 console.log("Portal access rules passed.");
